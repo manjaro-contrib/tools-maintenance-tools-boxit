@@ -13,7 +13,7 @@
 case "$1" in
    start)
       echo "Clearing tmp folders..."
-      rm -fr /var/tmp/boxit
+      rm -fr /var/tmp/boxit-32
 
       echo "Starting boxit server..."
       su boxit -c /usr/bin/boxit-32-server &>/var/repo/boxit-32-server.log &
