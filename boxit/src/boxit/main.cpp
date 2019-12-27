@@ -1077,7 +1077,7 @@ bool saveBranchConfigs() {
     }
 
     // Finally create dummy file
-    if (!QFile::copy(":/resources/resources/dummy.tar.xz", branch.configPath + "/" + BOXIT_DUMMY_FILE)) {
+    if (!QFile::copy(":/resources/resources/dummy.tar.zst", branch.configPath + "/" + BOXIT_DUMMY_FILE)) {
         cerr << "error: failed to create dummy file '" << QString(branch.configPath + "/" + BOXIT_DUMMY_FILE).toUtf8().data() << "'!" << endl;
         return false;
     }
