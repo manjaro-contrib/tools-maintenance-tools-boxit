@@ -36,7 +36,7 @@
 #define BOXIT_ARCHITECTURES "x86_64"
 #define BOXIT_OVERLAY_POOL "pool/overlay"
 #define BOXIT_SYNC_POOL "pool/sync"
-#define BOXIT_PACKAGE_FILTERS "*.pkg.tar.xz *.pkg.tar.gz *.pkg.tar.zst"
+#define BOXIT_PACKAGE_FILTERS "*.pkg.tar.xz *.pkg.tar.zst"
 #define BOXIT_SIGNATURE_ENDING ".sig"
 #define BOXIT_DB_ENDING ".db.tar.gz"
 #define BOXIT_DB_LINK_ENDING ".db"
