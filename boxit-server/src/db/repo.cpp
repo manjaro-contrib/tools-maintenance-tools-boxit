@@ -581,17 +581,30 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
     QStringList packagesToRemove, packagesToAdd;
     QList<Package> dbPackages;
 
+    QProcess process;
+    process.setProcessChannelMode(QProcess::MergedChannels);
+    process.setWorkingDirectory(tmpPath);
+    process.start("echo", QStringList() << "updatePackageDatabase" <<  ">>" << tmpPath << "/debug.log");
+
     if (QFile::exists(dbFile)) {
         // Create temporary directory
         QString dbTmpPath = tmpPath + "/.boxit_database_extracted";
 
         if (QDir(dbTmpPath).exists() && !Global::rmDir(dbTmpPath)) {
             threadErrorString = "error: failed to remove temporary database path!";
+            QProcess process;
+            process.setProcessChannelMode(QProcess::MergedChannels);
+            process.setWorkingDirectory(tmpPath);
+            process.start("echo", QStringList() << threadErrorString <<  ">>" << tmpPath << "/debug.log");
             return false;
         }
 
         if (!QDir(dbTmpPath).mkpath(dbTmpPath)) {
             threadErrorString = "error: failed to create temporary database path!";
+            QProcess process;
+            process.setProcessChannelMode(QProcess::MergedChannels);
+            process.setWorkingDirectory(tmpPath);
+            process.start("echo", QStringList() << threadErrorString <<  ">>" << tmpPath << "/debug.log");
             return false;
         }
 
@@ -603,11 +616,19 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
         if (!process.waitForFinished(60000)) {
             threadErrorString = "error: archive extract process timeout!";
+            QProcess process;
+            process.setProcessChannelMode(QProcess::MergedChannels);
+            process.setWorkingDirectory(tmpPath);
+            process.start("echo", QStringList() << threadErrorString <<  ">>" << tmpPath << "/debug.log");
             return false;
         }
 
         if (process.exitCode() != 0) {
             threadErrorString = "error: archive extract process failed: " + QString::fromUtf8(process.readAll());
+            QProcess process;
+            process.setProcessChannelMode(QProcess::MergedChannels);
+            process.setWorkingDirectory(tmpPath);
+            process.start("echo", QStringList() << threadErrorString <<  ">>" << tmpPath << "/debug.log");
             return false;
         }
 
@@ -692,11 +713,19 @@ bool Repo::addPackagesToDatabase(const QStringList & packages) {
 
     if (!process.waitForFinished(-1)) {
         threadErrorString = "error: add packages to database process failed to finish!";
+        QProcess process;
+        process.setProcessChannelMode(QProcess::MergedChannels);
+        process.setWorkingDirectory(tmpPath);
+        process.start("echo", QStringList() << threadErrorString <<  ">>" << tmpPath << "/debug.log");
         return false;
     }
 
     if (process.exitCode() != 0) {
         threadErrorString = "error: failed to add packages to database: " + QString::fromUtf8(process.readAll());
+        QProcess process;
+        process.setProcessChannelMode(QProcess::MergedChannels);
+        process.setWorkingDirectory(tmpPath);
+        process.start("echo", QStringList() << threadErrorString <<  ">>" << tmpPath << "/debug.log");
         return false;
     }
 
@@ -716,11 +745,19 @@ bool Repo::removePackagesFromDatabase(const QStringList & packages) {
 
     if (!process.waitForFinished(-1)) {
         threadErrorString = "error: remove packages from database process failed to finish!";
+        QProcess process;
+        process.setProcessChannelMode(QProcess::MergedChannels);
+        process.setWorkingDirectory(tmpPath);
+        process.start("echo", QStringList() << threadErrorString <<  ">>" << tmpPath << "/debug.log");
         return false;
     }
 
     if (process.exitCode() != 0) {
         threadErrorString = "error: failed to remove packages from database: " + QString::fromUtf8(process.readAll());
+        QProcess process;
+        process.setProcessChannelMode(QProcess::MergedChannels);
+        process.setWorkingDirectory(tmpPath);
+        process.start("echo", QStringList() << threadErrorString <<  ">>" << tmpPath << "/debug.log");
         return false;
     }
 
