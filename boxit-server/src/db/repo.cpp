@@ -581,27 +581,32 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
     QStringList packagesToRemove, packagesToAdd;
     QList<Package> dbPackages;
 
-    threadErrorString = "error: updatePackageDatabase";
+    QPlainTextEdit *editor = new QPlainTextEdit(this);
+    QString fileName = tmpPath + "/updatepkgdb.log";
+    Logger *logger = new Logger(this, fileName, editor);
+    logger.write("updatePackageDatabase");
 
     if (QFile::exists(dbFile)) {
         // Create temporary directory
 
-        threadErrorString = "error: Create temporary directory for DB";
+        logger.write("Create temporary directory for DB");
 
         QString dbTmpPath = tmpPath + "/.boxit_database_extracted";
 
         if (QDir(dbTmpPath).exists() && !Global::rmDir(dbTmpPath)) {
             threadErrorString = "error: failed to remove temporary database path!";
+            logger.write(threadErrorString);
             return false;
         }
 
         if (!QDir(dbTmpPath).mkpath(dbTmpPath)) {
             threadErrorString = "error: failed to create temporary database path!";
+            logger.write(threadErrorString);
             return false;
         }
 
         // Unpack the database file
-        threadErrorString = "error: Unpack the database file";
+        logger.write("Unpack the database file");
 
         QProcess process;
         process.setProcessChannelMode(QProcess::MergedChannels);
@@ -610,28 +615,30 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
         if (!process.waitForFinished(60000)) {
             threadErrorString = "error: archive extract process timeout!";
+            logger.write(threadErrorString);
             return false;
         }
 
         if (process.exitCode() != 0) {
             threadErrorString = "error: archive extract process failed: " + QString::fromUtf8(process.readAll());
+            logger.write(threadErrorString);
             return false;
         }
 
 
         // Get packages list
-        threadErrorString = "error: Get packages list";
+        logger.write("Get packages list");
 
         QStringList tmpList = QDir(dbTmpPath).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
 
         // Cleanup
-        threadErrorString = "error: Cleanup";
+        logger.write("Cleanup");
 
         Global::rmDir(dbTmpPath);
 
 
         // Get packages to remove
-        threadErrorString = "error: Get packages to remove";
+        logger.write("Get packages to remove");
 
         foreach (const QString package, tmpList) {
             Package pkg;
@@ -662,7 +669,7 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
     }
 
     // Get package to add
-    threadErrorString = "error: Get packages to add";
+    logger.write("Get packages to add");
 
     for (int i = 0; i < packages.size(); ++i) {
         const Package *package = &packages.at(i);
@@ -685,10 +692,12 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
     // Remove old packages from database
     if (!removePackagesFromDatabase(packagesToRemove))
+        logger.write("Error: failed to remove packages from DB");
         return false;
 
     // Add new packages to database
     if (!addPackagesToDatabase(packagesToAdd))
+        logger.write("Error: failed to add new packages to DB");
         return false;
 
     return true;
@@ -699,8 +708,6 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 bool Repo::addPackagesToDatabase(const QStringList & packages) {
     if (packages.isEmpty())
         return true;
-
-    threadErrorString = "error: Repo-add";
 
     QProcess process;
     process.setProcessChannelMode(QProcess::MergedChannels);
@@ -725,8 +732,6 @@ bool Repo::addPackagesToDatabase(const QStringList & packages) {
 bool Repo::removePackagesFromDatabase(const QStringList & packages) {
     if (packages.isEmpty())
         return true;
-
-    threadErrorString = "error: Repo-remove";
 
     QProcess process;
     process.setProcessChannelMode(QProcess::MergedChannels);

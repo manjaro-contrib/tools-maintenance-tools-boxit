@@ -31,7 +31,8 @@ SOURCES += main.cpp \
     db/database.cpp \
     db/branch.cpp \
     db/repo.cpp \
-    db/status.cpp
+    db/status.cpp \
+    db/logger.cpp
 
 HEADERS += \
     network/boxitthread.h \
@@ -50,7 +51,8 @@ HEADERS += \
     db/database.h \
     db/branch.h \
     db/repo.h \
-    db/status.h
+    db/status.h \
+    db/logger.h
 
 
 target.path = /usr/bin
