@@ -581,21 +581,30 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
     QStringList packagesToRemove, packagesToAdd;
     QList<Package> dbPackages;
 
+    Status::setRepoStateChanged(branchName, name, architecture, "updatePackageDatabase", "", Status::STATE_RUNNING);
+
     if (QFile::exists(dbFile)) {
         // Create temporary directory
+
+        Status::setRepoStateChanged(branchName, name, architecture, "Create temporary directory for DB", "", Status::STATE_RUNNING);
+
         QString dbTmpPath = tmpPath + "/.boxit_database_extracted";
 
         if (QDir(dbTmpPath).exists() && !Global::rmDir(dbTmpPath)) {
             threadErrorString = "error: failed to remove temporary database path!";
+            Status::setRepoStateChanged(branchName, name, architecture, "error: failed to remove temporary database path!", "", Status::STATE_RUNNING);
             return false;
         }
 
         if (!QDir(dbTmpPath).mkpath(dbTmpPath)) {
             threadErrorString = "error: failed to create temporary database path!";
+            Status::setRepoStateChanged(branchName, name, architecture, "error: failed to create temporary database path!", "", Status::STATE_RUNNING);
             return false;
         }
 
         // Unpack the database file
+        Status::setRepoStateChanged(branchName, name, architecture, "Unpack the database file", "", Status::STATE_RUNNING);
+
         QProcess process;
         process.setProcessChannelMode(QProcess::MergedChannels);
         process.setWorkingDirectory(tmpPath);
@@ -603,23 +612,31 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
         if (!process.waitForFinished(60000)) {
             threadErrorString = "error: archive extract process timeout!";
+            Status::setRepoStateChanged(branchName, name, architecture, "error: archive extract process timeout!", "", Status::STATE_RUNNING);
             return false;
         }
 
         if (process.exitCode() != 0) {
             threadErrorString = "error: archive extract process failed: " + QString::fromUtf8(process.readAll());
+            Status::setRepoStateChanged(branchName, name, architecture, "error: archive extract process failed: " + QString::fromUtf8(process.readAll()), "", Status::STATE_RUNNING);
             return false;
         }
 
 
         // Get packages list
+        Status::setRepoStateChanged(branchName, name, architecture, "Get packages list", "", Status::STATE_RUNNING);
+
         QStringList tmpList = QDir(dbTmpPath).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
 
         // Cleanup
+        Status::setRepoStateChanged(branchName, name, architecture, "Cleanup", "", Status::STATE_RUNNING);
+
         Global::rmDir(dbTmpPath);
 
 
         // Get packages to remove
+        Status::setRepoStateChanged(branchName, name, architecture, "Get packages to remove", "", Status::STATE_RUNNING);
+
         foreach (const QString package, tmpList) {
             Package pkg;
             pkg.name = Global::getNameofPKG(package + "-"); // Add '-' because arch is missing -> getNameofPKG fix
@@ -649,6 +666,8 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
     }
 
     // Get package to add
+    Status::setRepoStateChanged(branchName, name, architecture, "Get packages to add", "", Status::STATE_RUNNING);
+
     for (int i = 0; i < packages.size(); ++i) {
         const Package *package = &packages.at(i);
 
@@ -685,6 +704,8 @@ bool Repo::addPackagesToDatabase(const QStringList & packages) {
     if (packages.isEmpty())
         return true;
 
+    Status::setRepoStateChanged(branchName, name, architecture, "Repo-add", "", Status::STATE_RUNNING);
+
     QProcess process;
     process.setProcessChannelMode(QProcess::MergedChannels);
     process.setWorkingDirectory(tmpPath);
@@ -692,11 +713,13 @@ bool Repo::addPackagesToDatabase(const QStringList & packages) {
 
     if (!process.waitForFinished(-1)) {
         threadErrorString = "error: add packages to database process failed to finish!";
+        Status::setRepoStateChanged(branchName, name, architecture, "error: add packages to database process failed to finish!", "", Status::STATE_RUNNING);
         return false;
     }
 
     if (process.exitCode() != 0) {
         threadErrorString = "error: failed to add packages to database: " + QString::fromUtf8(process.readAll());
+        Status::setRepoStateChanged(branchName, name, architecture, "error: failed to add packages to database: " + QString::fromUtf8(process.readAll()), "", Status::STATE_RUNNING);
         return false;
     }
 
@@ -709,6 +732,8 @@ bool Repo::removePackagesFromDatabase(const QStringList & packages) {
     if (packages.isEmpty())
         return true;
 
+    Status::setRepoStateChanged(branchName, name, architecture, "Repo-remove", "", Status::STATE_RUNNING);
+
     QProcess process;
     process.setProcessChannelMode(QProcess::MergedChannels);
     process.setWorkingDirectory(tmpPath);
@@ -716,11 +741,13 @@ bool Repo::removePackagesFromDatabase(const QStringList & packages) {
 
     if (!process.waitForFinished(-1)) {
         threadErrorString = "error: remove packages from database process failed to finish!";
+        Status::setRepoStateChanged(branchName, name, architecture, "error: remove packages to database process failed to finish!", "", Status::STATE_RUNNING);
         return false;
     }
 
     if (process.exitCode() != 0) {
         threadErrorString = "error: failed to remove packages from database: " + QString::fromUtf8(process.readAll());
+        Status::setRepoStateChanged(branchName, name, architecture, "error: failed to remove packages to database: " + QString::fromUtf8(process.readAll()), "", Status::STATE_RUNNING);
         return false;
     }
 
