@@ -592,13 +592,13 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
         if (QDir(dbTmpPath).exists() && !Global::rmDir(dbTmpPath)) {
             threadErrorString = "error: failed to remove temporary database path!";
-            qDebug(threadErrorString);
+            qDebug() << threadErrorString;
             return false;
         }
 
         if (!QDir(dbTmpPath).mkpath(dbTmpPath)) {
             threadErrorString = "error: failed to create temporary database path!";
-            qDebug(threadErrorString);
+            qDebug() << threadErrorString;
             return false;
         }
 
@@ -610,13 +610,13 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
         if (!process.waitForFinished(60000)) {
             threadErrorString = "error: archive extract process timeout!";
-            qDebug(threadErrorString);
+            qDebug() << threadErrorString;
             return false;
         }
 
         if (process.exitCode() != 0) {
             threadErrorString = "error: archive extract process failed: " + QString::fromUtf8(process.readAll());
-            qDebug(threadErrorString);
+            qDebug() << threadErrorString;
             return false;
         }
 
@@ -701,13 +701,13 @@ bool Repo::addPackagesToDatabase(const QStringList & packages) {
 
     if (!process.waitForFinished(-1)) {
         threadErrorString = "error: add packages to database process failed to finish!";
-        qDebug(threadErrorString);
+        qDebug() << threadErrorString;
         return false;
     }
 
     if (process.exitCode() != 0) {
         threadErrorString = "error: failed to add packages to database: " + QString::fromUtf8(process.readAll());
-        qDebug(threadErrorString);
+        qDebug() << threadErrorString;
         return false;
     }
 
@@ -727,13 +727,13 @@ bool Repo::removePackagesFromDatabase(const QStringList & packages) {
 
     if (!process.waitForFinished(-1)) {
         threadErrorString = "error: remove packages from database process failed to finish!";
-        qDebug(threadErrorString);
+        qDebug() << threadErrorString;
         return false;
     }
 
     if (process.exitCode() != 0) {
         threadErrorString = "error: failed to remove packages from database: " + QString::fromUtf8(process.readAll());
-        qDebug(threadErrorString);
+        qDebug() << threadErrorString;
         return false;
     }
 
