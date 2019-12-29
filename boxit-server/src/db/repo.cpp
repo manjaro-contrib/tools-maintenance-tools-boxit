@@ -689,7 +689,7 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
         return false;
 
     // Add new packages to database
-    qDebug("Add new packages from database")
+    qDebug("Add new packages from database");
     if (!addPackagesToDatabase(packagesToAdd))
         return false;
 
