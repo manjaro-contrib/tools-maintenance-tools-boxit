@@ -588,6 +588,7 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
     if (QFile::exists(dbFile)) {
         // Create temporary directory
+        qDebug("Create temporary directory");
         QString dbTmpPath = tmpPath + "/.boxit_database_extracted";
 
         if (QDir(dbTmpPath).exists() && !Global::rmDir(dbTmpPath)) {
@@ -603,6 +604,7 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
         }
 
         // Unpack the database file
+        qDebug("Unpack the database file");
         QProcess process;
         process.setProcessChannelMode(QProcess::MergedChannels);
         process.setWorkingDirectory(tmpPath);
@@ -622,13 +624,16 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
 
         // Get packages list
+        qDebug("Get packages list");
         QStringList tmpList = QDir(dbTmpPath).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
 
         // Cleanup
+        qDebug("Cleanup");
         Global::rmDir(dbTmpPath);
 
 
         // Get packages to remove
+        qDebug("Get packages to remove");
         foreach (const QString package, tmpList) {
             Package pkg;
             pkg.name = Global::getNameofPKG(package + "-"); // Add '-' because arch is missing -> getNameofPKG fix
@@ -658,6 +663,7 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
     }
 
     // Get package to add
+    qDebug("Get package to add");
     for (int i = 0; i < packages.size(); ++i) {
         const Package *package = &packages.at(i);
 
@@ -678,10 +684,12 @@ bool Repo::updatePackageDatabase(const QList<Package> & packages) {
 
 
     // Remove old packages from database
+    qDebug("Remove old packages from database");
     if (!removePackagesFromDatabase(packagesToRemove))
         return false;
 
     // Add new packages to database
+    qDebug("Add new packages from database")
     if (!addPackagesToDatabase(packagesToAdd))
         return false;
 
