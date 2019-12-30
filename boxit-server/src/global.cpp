@@ -171,7 +171,7 @@ bool Global::sendEMail(const QString subject, const QString to, const QString te
     QStringList args;
 
     foreach (QString attachment, attachments)
-        args << "-a" << attachment;
+        args << "-A" << attachment;
 
     args << "-s" << subject << to;
 
