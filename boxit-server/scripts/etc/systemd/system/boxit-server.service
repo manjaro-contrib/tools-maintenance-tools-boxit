@@ -1,0 +1,17 @@
+[Unit]
+Description=Boxit Server
+# Ensure we have network before starting our server
+After=syslog.target network.target
+
+[Service]
+Type=simple
+User=boxit
+Group=boxit
+WorkingDirectory=/var/repo
+ExecStartPre=/bin/rm -fr /var/tmp/boxit
+ExecStart=/usr/bin/boxit-server
+ExecStopPost=/bin/rm -fr /var/tmp/boxit
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
