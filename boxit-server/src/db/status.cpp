@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007 Free Software Foundation, Inc.
+ *  Copyright (C) 2007 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by

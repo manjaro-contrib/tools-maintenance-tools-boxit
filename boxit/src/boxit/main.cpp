@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007 Free Software Foundation, Inc.
+ *  Copyright (C) 2007 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -40,12 +40,12 @@
 #include <QFileInfo>
 #include <QMap>
 #include <QProcess>
+#include <QTimer>
 #include <dbusclient.h>
 
 #include "boxitsocket.h"
 #include "const.h"
 #include "version.h"
-#include "timeoutreset.h"
 #include "interactiveprocess.h"
 
 using namespace std;
@@ -459,7 +459,7 @@ bool startKeyringServiceIfRequired() {
         return true;
 
     // Start service
-    if (!QProcess::startDetached("boxit-32-keyring"))
+    if (!QProcess::startDetached("boxit-keyring"))
         return false;
 
     // Wait for service to start
@@ -1077,7 +1077,7 @@ bool saveBranchConfigs() {
     }
 
     // Finally create dummy file
-    if (!QFile::copy(":/resources/resources/dummy.tar.xz", branch.configPath + "/" + BOXIT_DUMMY_FILE)) {
+    if (!QFile::copy(":/resources/resources/dummy.tar.zst", branch.configPath + "/" + BOXIT_DUMMY_FILE)) {
         cerr << "error: failed to create dummy file '" << QString(branch.configPath + "/" + BOXIT_DUMMY_FILE).toUtf8().data() << "'!" << endl;
         return false;
     }
@@ -2160,7 +2160,14 @@ bool uploadData(const QString path, const int currentIndex, const int maxIndex) 
 
 
 bool listenOnStatus(bool exitOnSessionEnd) {
-    TimeOutReset timeOutReset(&boxitSocket);
+    QTimer timer;
+    QObject::connect(&timer, &QTimer::timeout,
+    [=]( ) {
+        if (boxitSocket.state() != QAbstractSocket::ConnectedState)
+            return;
+        boxitSocket.sendData(MSG_RESET_TIMEOUT); }
+    );
+
     QString host = "";
 
     if (!connectAndLoginToHost(host))
@@ -2175,7 +2182,7 @@ bool listenOnStatus(bool exitOnSessionEnd) {
     }
 
     // Start our reset timeout timer
-    timeOutReset.start();
+    timer.start(10000);
 
     bool firstBranch = true;
     bool firstRepo = true;

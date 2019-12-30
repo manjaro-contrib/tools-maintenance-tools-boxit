@@ -55,8 +55,8 @@ HEADERS += \
 
 target.path = /usr/bin
 
-daemonscript.path = /etc/init.d
-daemonscript.files = ../scripts/etc/init.d/*
+systemd.path = /etc/systemd/system/
+systemd.files = ../scripts/etc/systemd/system/*
 
 configs.path = /etc/boxit
 configs.files = ../scripts/etc/boxit/*
@@ -64,4 +64,4 @@ configs.files = ../scripts/etc/boxit/*
 binscripts.path = /usr/bin
 binscripts.files = ../scripts/usr/bin/*
 
-INSTALLS += target daemonscript binscripts configs
+INSTALLS += target systemd binscripts configs
