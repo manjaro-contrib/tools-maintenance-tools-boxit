@@ -86,7 +86,7 @@ QByteArray Global::sha1CheckSum(const QString filePath) {
 
 bool Global::sendMemoEMail(const QString mailPrefixMessage, const QList<RepoChanges> & repoChanges) {
     QStringList attachments;
-    const QString tmpPath = QString(BOXIT_STATUS_TMP) + "/" + QString::number(qrand()));
+    const QString tmpPath = QString(BOXIT_STATUS_TMP) + "/" + QString::number(qrand());
     bool success = true;
 
     // Create working folder
