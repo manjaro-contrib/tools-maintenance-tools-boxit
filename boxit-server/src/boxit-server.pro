@@ -55,8 +55,8 @@ HEADERS += \
 
 target.path = /usr/bin
 
-daemonscript.path = /etc/init.d
-daemonscript.files = ../scripts/etc/init.d/*
+daemonscript.path = /etc/systemd/system/
+daemonscript.files = ../etc/systemd/system/*
 
 configs.path = /etc/boxit
 configs.files = ../scripts/etc/boxit/*
