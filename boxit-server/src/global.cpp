@@ -86,7 +86,7 @@ QByteArray Global::sha1CheckSum(const QString filePath) {
 
 bool Global::sendMemoEMail(const QString mailPrefixMessage, const QList<RepoChanges> & repoChanges) {
     QStringList attachments;
-    const QString tmpPath = QString(BOXIT_STATUS_TMP) + "/" + QString::number(qrand()) + "_" + QDateTime::currentDateTime().toString(Qt::ISODate);
+    const QString tmpPath = QString(BOXIT_STATUS_TMP) + "/" + QString::number(qrand()));
     bool success = true;
 
     // Create working folder
@@ -170,10 +170,12 @@ bool Global::sendMemoEMail(const QString mailMessage, const QStringList attachme
 bool Global::sendEMail(const QString subject, const QString to, const QString text, const QStringList attachments) {
     QStringList args;
 
-    foreach (QString attachment, attachments)
-        args << "-A" << attachment;
+    foreach(QString attachment, attachments) {
+        QStringList elements = attachment.split("/");
+        args << "--content-type=text/plain" << "--content-name=" + QString(elements.at(elements.size()-1)) << "-A" << attachment;
+    }
 
-    args << "-s" << subject << to;
+    args << "-E'unset askcc'" << "-n" << "-s" << subject << to;
 
     QProcess process;
     process.start("mail", args);
