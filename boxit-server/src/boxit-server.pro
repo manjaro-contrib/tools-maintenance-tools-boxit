@@ -58,8 +58,8 @@ target.path = /usr/bin
 systemd.path = /etc/systemd/system/
 systemd.files = ../scripts/etc/systemd/system/*
 
-configs.path = /etc/boxit
-configs.files = ../scripts/etc/boxit/*
+configs.path = /etc/boxit-32
+configs.files = ../scripts/etc/boxit-32/*
 
 binscripts.path = /usr/bin
 binscripts.files = ../scripts/usr/bin/*
