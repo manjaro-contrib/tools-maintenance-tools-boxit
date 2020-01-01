@@ -14,7 +14,7 @@ The stable repo is updated when security mandates an update and when the core te
 
 Suggested sync interval 8-12 hours
 
-## Testing repo
+## Testing
 Testing repo
 
 Suggested sync interval 4-6 hours
