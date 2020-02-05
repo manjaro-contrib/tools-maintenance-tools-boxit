@@ -23,19 +23,19 @@
 
 
 #define BOXIT_VERSION 7
-#define BOXIT_PORT 59872
+#define BOXIT_PORT 59874
 #define BOXIT_SPLIT_CHAR "|"
 #define BOXIT_SOCKET_MAX_SIZE 50000
-#define BOXIT_SERVER_CONFIG "/etc/boxit/boxit.conf"
-#define BOXIT_USER_DBFILE "/etc/boxit/users.db"
-#define BOXIT_TMP "/var/tmp/boxit"
-#define BOXIT_SESSION_TMP "/var/tmp/boxit/sessions"
-#define BOXIT_STATUS_TMP "/var/tmp/boxit/status"
-#define BOXIT_DB_CONFIG ".config"
+#define BOXIT_SERVER_CONFIG "/etc/boxit-arm/boxit.conf"
+#define BOXIT_USER_DBFILE "/etc/boxit-arm/users.db"
+#define BOXIT_TMP "/var/tmp/boxit-arm"
+#define BOXIT_SESSION_TMP "/var/tmp/boxit-arm/sessions"
+#define BOXIT_STATUS_TMP "/var/tmp/boxit-arm/status"
+#define BOXIT_DB_CONFIG ".config-arm"
 #define BOXIT_DB_SYNC_EXCLUDE ".sync_exclude"
-#define BOXIT_ARCHITECTURES "x86_64"
-#define BOXIT_OVERLAY_POOL "pool/overlay"
-#define BOXIT_SYNC_POOL "pool/sync"
+#define BOXIT_ARCHITECTURES "aarch64"
+#define BOXIT_OVERLAY_POOL "pool/overlay-arm"
+#define BOXIT_SYNC_POOL "pool/sync-arm"
 #define BOXIT_PACKAGE_FILTERS "*.pkg.tar.xz *.pkg.tar.zst"
 #define BOXIT_SIGNATURE_ENDING ".sig"
 #define BOXIT_DB_ENDING ".db.tar.gz"

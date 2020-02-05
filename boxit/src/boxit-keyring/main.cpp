@@ -59,8 +59,8 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    if (!connection.registerService("org.BoxIt.Keyring")) {
-        cerr << "error: failed to register DBus Service 'org.BoxIt.Keyring'!" << endl;
+    if (!connection.registerService("org.BoxItArm.Keyring")) {
+        cerr << "error: failed to register DBus Service 'org.BoxItArm.Keyring'!" << endl;
 
         if (!connection.lastError().message().isEmpty())
             cerr << QString("error message: %1").arg(connection.lastError().message()).toUtf8().data() << endl;

@@ -1,5 +1,5 @@
 [Unit]
-Description=Boxit Server
+Description=Boxit ARM Server
 # Ensure we have network before starting our server
 After=syslog.target network.target
 
@@ -8,9 +8,9 @@ Type=simple
 User=boxit
 Group=boxit
 WorkingDirectory=/var/repo
-ExecStartPre=/bin/rm -fr /var/tmp/boxit
-ExecStart=/usr/bin/boxit-server
-ExecStopPost=/bin/rm -fr /var/tmp/boxit
+ExecStartPre=/bin/rm -fr /var/tmp/boxit-arm
+ExecStart=/usr/bin/boxit-arm-server
+ExecStopPost=/bin/rm -fr /var/tmp/boxit-arm
 Restart=always
 
 [Install]

@@ -23,7 +23,7 @@
 
 
 DBusClient::DBusClient() :
-    QDBusInterface("org.BoxIt.Keyring", "/", "org.BoxIt.Keyring", QDBusConnection::sessionBus())
+    QDBusInterface("org.BoxItArm.Keyring", "/", "org.BoxItArm.Keyring", QDBusConnection::sessionBus())
 {
 }
 
