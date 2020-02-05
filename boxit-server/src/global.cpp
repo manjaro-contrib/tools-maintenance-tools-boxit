@@ -157,7 +157,7 @@ bool Global::sendMemoEMail(const QString mailMessage, const QStringList attachme
     bool ret = true;
 
     for (int i = 0; i < config.mailingListEMails.size(); ++i) {
-        if (!Global::sendEMail("[BoxIt] Memo (x64)", config.mailingListEMails.at(i), mailMessage, attachments))
+        if (!Global::sendEMail("[BoxIt] Memo (ARM)", config.mailingListEMails.at(i), mailMessage, attachments))
             ret = false;
     }
 
