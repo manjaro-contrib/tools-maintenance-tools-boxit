@@ -165,7 +165,7 @@ void printDifferentBranchPackages(const QString text, const QString branch1Name,
 
 
 // Auto completion
-const char* cmd[] = { "www.repo.manjaro.org", "manjaro.org", "repo.manjaro.org" };
+const char* cmd[] = { "www.repo-arm.manjaro.org", "repo-arm.manjaro.org" };
 
 
 // Variables
