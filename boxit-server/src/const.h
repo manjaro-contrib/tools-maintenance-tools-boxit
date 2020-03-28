@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007 Manjaro Linux
+ *  Copyright (C) 2007-2020 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@
 #define CONST_H
 
 
-#define BOXIT_VERSION 7
+#define BOXIT_VERSION 8
 #define BOXIT_PORT 59874
 #define BOXIT_SPLIT_CHAR "|"
 #define BOXIT_SOCKET_MAX_SIZE 50000
@@ -32,7 +32,7 @@
 #define BOXIT_SESSION_TMP "/var/tmp/boxit-arm/sessions"
 #define BOXIT_STATUS_TMP "/var/tmp/boxit-arm/status"
 #define BOXIT_DB_CONFIG ".config-arm"
-#define BOXIT_DB_SYNC_EXCLUDE ".sync_exclude"
+#define BOXIT_DB_SYNC_EXCLUDE ".sync_exclude-arm"
 #define BOXIT_ARCHITECTURES "aarch64"
 #define BOXIT_OVERLAY_POOL "pool/overlay-arm"
 #define BOXIT_SYNC_POOL "pool/sync-arm"
