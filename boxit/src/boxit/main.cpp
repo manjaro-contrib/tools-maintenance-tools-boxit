@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007 Manjaro Linux
+ *  Copyright (C) 2007-2020 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -165,7 +165,7 @@ void printDifferentBranchPackages(const QString text, const QString branch1Name,
 
 
 // Auto completion
-const char* cmd[] = { "www.repo-arm.manjaro.org", "repo-arm.manjaro.org" };
+const char* cmd[] = { "www.repo.manjaro.org", "repo.manjaro.org" };
 
 
 // Variables
