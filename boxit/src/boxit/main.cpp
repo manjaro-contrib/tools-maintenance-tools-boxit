@@ -172,7 +172,7 @@ const char* cmd[] = { "www.repo.manjaro.org", "repo.manjaro.org" };
 BoxitSocket boxitSocket;
 ARGUMENTS arguments;
 quint16 msgID;
-QByteArray data;
+QByteArray data_array;
 Branch branch;
 QString username;
 InteractiveProcess *editorProcess = NULL;
@@ -1094,11 +1094,11 @@ bool getAllRemoteBranches(QStringList & branches) {
     branches.clear();
 
     boxitSocket.sendData(MSG_GET_BRANCHES);
-    boxitSocket.readData(msgID, data);
+    boxitSocket.readData(msgID, data_array);
 
     while (msgID == MSG_DATA_BRANCH) {
-        branches.append(QString(data));
-        boxitSocket.readData(msgID, data);
+        branches.append(QString(data_array));
+        boxitSocket.readData(msgID, data_array);
     }
 
     if (msgID != MSG_SUCCESS) {
@@ -1122,10 +1122,10 @@ bool fillBranchRepos(Branch & branch, bool withPackages) {
         msgID = MSG_GET_REPOS;
 
     boxitSocket.sendData(msgID, QByteArray(branch.name.toUtf8()));
-    boxitSocket.readData(msgID, data);
+    boxitSocket.readData(msgID, data_array);
 
     while (msgID == MSG_DATA_REPO || msgID == MSG_DATA_OVERLAY_PACKAGES || msgID == MSG_DATA_SYNC_PACKAGES) {
-        QStringList split = QString(data).split(BOXIT_SPLIT_CHAR, QString::SkipEmptyParts);
+        QStringList split = QString(data_array).split(BOXIT_SPLIT_CHAR, QString::SkipEmptyParts);
 
         // Repository
         if (msgID == MSG_DATA_REPO) {
@@ -1152,7 +1152,7 @@ bool fillBranchRepos(Branch & branch, bool withPackages) {
                 branch.repos.last().syncPackages.append(split);
         }
 
-        boxitSocket.readData(msgID, data);
+        boxitSocket.readData(msgID, data_array);
     }
 
     if (msgID != MSG_SUCCESS) {
@@ -1519,11 +1519,11 @@ bool pushBranch() {
 
     // Check if virtual packages exists on server
     boxitSocket.sendData(MSG_POOL_CHECK_FILES_EXISTS, QByteArray(addVirtualPackages.join(BOXIT_SPLIT_CHAR).toUtf8()));
-    boxitSocket.readData(msgID, data);
+    boxitSocket.readData(msgID, data_array);
 
     if (msgID != MSG_SUCCESS) {
         cerr << "error: symlinked new packages don't exist on server!" << endl;
-        cerr << "missing packages: " << QString(data).replace(BOXIT_SPLIT_CHAR, " ").toUtf8().data() << endl;
+        cerr << "missing packages: " << QString(data_array).replace(BOXIT_SPLIT_CHAR, " ").toUtf8().data() << endl;
         return false;
     }
 
@@ -2119,9 +2119,9 @@ bool uploadData(const QString path, const int currentIndex, const int maxIndex) 
     int progress;
 
     while(!file.atEnd()) {
-        data = file.read(BOXIT_SOCKET_MAX_SIZE);
-        boxitSocket.sendData(MSG_DATA_UPLOAD, data);
-        dataSizeWritten += data.size();
+        data_array = file.read(BOXIT_SOCKET_MAX_SIZE);
+        boxitSocket.sendData(MSG_DATA_UPLOAD, data_array);
+        dataSizeWritten += data_array.size();
 
         // Calculate progress
         progress = file.size() / 100;
@@ -2189,7 +2189,7 @@ bool listenOnStatus(bool exitOnSessionEnd) {
     bool noState = true;
     bool returnValue = true;
 
-    boxitSocket.readData(msgID, data);
+    boxitSocket.readData(msgID, data_array);
 
     while (msgID == MSG_DATA_END_STATUS_LIST || msgID == MSG_DATA_NEW_STATUS_LIST || msgID == MSG_DATA_BRANCH_STATUS || msgID == MSG_DATA_REPO_STATUS || msgID == MSG_STATUS_SESSION_FAILED || msgID == MSG_STATUS_SESSION_FINISHED) {
         if (msgID == MSG_DATA_NEW_STATUS_LIST) {
@@ -2213,7 +2213,7 @@ bool listenOnStatus(bool exitOnSessionEnd) {
                 firstBranch = false;
             }
 
-            QStringList list = QString(data).split(BOXIT_SPLIT_CHAR, QString::KeepEmptyParts);
+            QStringList list = QString(data_array).split(BOXIT_SPLIT_CHAR, QString::KeepEmptyParts);
             if (list.size() < 4) {
                 cerr << "error: invalid server reply!" << endl;
                 return false;
@@ -2232,7 +2232,7 @@ bool listenOnStatus(bool exitOnSessionEnd) {
                 firstRepo = false;
             }
 
-            QStringList list = QString(data).split(BOXIT_SPLIT_CHAR, QString::KeepEmptyParts);
+            QStringList list = QString(data_array).split(BOXIT_SPLIT_CHAR, QString::KeepEmptyParts);
             if (list.size() < 6) {
                 cerr << "error: invalid server reply!" << endl;
                 return false;
@@ -2262,7 +2262,7 @@ bool listenOnStatus(bool exitOnSessionEnd) {
             returnValue = false;
         }
 
-        boxitSocket.readData(msgID, data);
+        boxitSocket.readData(msgID, data_array);
     }
 
     if (msgID != MSG_SUCCESS) {
@@ -2290,7 +2290,7 @@ bool printErrors() {
 
     bool noErrors = true;
 
-    boxitSocket.readData(msgID, data);
+    boxitSocket.readData(msgID, data_array);
 
     while (msgID == MSG_DATA_NEW_STATUS_LIST || msgID == MSG_DATA_BRANCH_STATUS || msgID == MSG_DATA_REPO_STATUS || msgID == MSG_STATUS_SESSION_FAILED || msgID == MSG_STATUS_SESSION_FINISHED) {
         if (msgID == MSG_DATA_NEW_STATUS_LIST) {
@@ -2301,7 +2301,7 @@ bool printErrors() {
             cout << ":: Obtaining branch and repository errors..." << endl;
         }
         else if (msgID == MSG_DATA_BRANCH_STATUS) {
-            QStringList list = QString(data).split(BOXIT_SPLIT_CHAR, QString::KeepEmptyParts);
+            QStringList list = QString(data_array).split(BOXIT_SPLIT_CHAR, QString::KeepEmptyParts);
             if (list.size() < 4) {
                 cerr << "error: invalid server reply!" << endl;
                 return false;
@@ -2319,7 +2319,7 @@ bool printErrors() {
             }
         }
         else if (msgID == MSG_DATA_REPO_STATUS) {
-            QStringList list = QString(data).split(BOXIT_SPLIT_CHAR, QString::KeepEmptyParts);
+            QStringList list = QString(data_array).split(BOXIT_SPLIT_CHAR, QString::KeepEmptyParts);
             if (list.size() < 6) {
                 cerr << "error: invalid server reply!" << endl;
                 return false;
@@ -2337,7 +2337,7 @@ bool printErrors() {
             }
         }
 
-        boxitSocket.readData(msgID, data);
+        boxitSocket.readData(msgID, data_array);
     }
 
     if (msgID != MSG_SUCCESS && msgID != MSG_DATA_END_STATUS_LIST) {
@@ -2430,7 +2430,7 @@ bool syncBranch() {
 bool changeSyncUrlOnRequest(const QString branchName) {
     // Get current sync url of branch
     boxitSocket.sendData(MSG_GET_BRANCH_URL, QByteArray(branchName.toUtf8()));
-    boxitSocket.readData(msgID, data);
+    boxitSocket.readData(msgID, data_array);
 
     if (msgID != MSG_SUCCESS) {
         cerr << "error: failed to obtain branch sync url!" << endl;
@@ -2438,7 +2438,7 @@ bool changeSyncUrlOnRequest(const QString branchName) {
     }
 
     // Ask user to change url
-    QString answer = getInput(QString(":: Current synchronization url: '%1'\n   Change it? [y/N] ").arg(QString(data)), false, false).toLower().trimmed();
+    QString answer = getInput(QString(":: Current synchronization url: '%1'\n   Change it? [y/N] ").arg(QString(data_array)), false, false).toLower().trimmed();
     if (answer != "y")
         return true;
 
@@ -2475,7 +2475,7 @@ bool changeSyncUrlOnRequest(const QString branchName) {
 
 bool changeSyncExcludeFiles(const QString branchName) {
     boxitSocket.sendData(MSG_GET_BRANCH_SYNC_EXCLUDE_FILES, QByteArray(QString(branchName).toUtf8()));
-    boxitSocket.readData(msgID, data);
+    boxitSocket.readData(msgID, data_array);
 
     if (msgID != MSG_SUCCESS) {
         cerr << "error: failed to get exclude content!" << endl;
@@ -2490,7 +2490,7 @@ bool changeSyncExcludeFiles(const QString branchName) {
     }
 
     QTextStream out(&file);
-    out << QString(data);
+    out << QString(data_array);
     file.close();
 
     // Show hint
