@@ -2451,8 +2451,8 @@ bool changeSyncUrlOnRequest(const QString branchName) {
         input = getInput(" new synchronization url: ", false, false).trimmed();
 
         // Check if valid
-        if (input.isEmpty() || (!input.contains("http://") && !input.contains("ftp://"))) {
-            cerr << "error: url is invalid. It must contain the 'http://' or 'ftp://' prefix." << endl;
+        if (input.isEmpty() || (!input.contains("https://") && !input.contains("http://") && !input.contains("ftp://"))) {
+            cerr << "error: url is invalid. It must contain 'https://', 'http://' or 'ftp://' prefix." << endl;
             continue;
         }
 
