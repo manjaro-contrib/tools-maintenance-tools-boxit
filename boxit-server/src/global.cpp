@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007 Free Software Foundation, Inc.
+ *  Copyright (C) 2007 - 2022 Free Software Foundation, Inc.
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -158,7 +158,7 @@ bool Global::sendMemoEMail(const QString mailMessage, const QStringList attachme
     bool ret = true;
 
     for (int i = 0; i < config.mailingListEMails.size(); ++i) {
-        if (!Global::sendEMail("[BoxIt] Memo (ARM)", config.mailingListEMails.at(i), mailMessage, attachments))
+        if (!Global::sendEMail("[BoxIt] Memo (RISC-V)", config.mailingListEMails.at(i), mailMessage, attachments))
             ret = false;
     }
 
