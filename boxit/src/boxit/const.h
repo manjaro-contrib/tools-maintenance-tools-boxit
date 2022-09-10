@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007-2020 Manjaro Linux
+ *  Copyright (C) 2007-2022 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@
 
 
 #define BOXIT_VERSION 8
-#define BOXIT_PORT 59874
+#define BOXIT_PORT 59876
 #define BOXIT_SPLIT_CHAR "|"
 #define BOXIT_SOCKET_MAX_SIZE 50000
 #define BOXIT_TMP_PATH "/tmp"

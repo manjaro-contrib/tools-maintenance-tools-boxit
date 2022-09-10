@@ -7,7 +7,7 @@
 QT       += core dbus
 QT       -= gui
 
-TARGET = boxit-arm-keyring
+TARGET = boxit-riscv-keyring
 CONFIG   += console
 CONFIG   -= app_bundle
 

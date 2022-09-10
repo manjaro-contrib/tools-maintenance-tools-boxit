@@ -9,7 +9,7 @@ QT       -= gui
 
 LIBS    += -lreadline
 
-TARGET = boxit-arm
+TARGET = boxit-riscv
 CONFIG   += console
 CONFIG   -= app_bundle
 

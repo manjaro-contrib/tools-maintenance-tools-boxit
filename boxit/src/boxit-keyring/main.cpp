@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007 Manjaro Linux
+ *  Copyright (C) 2007 - 2022 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -59,8 +59,8 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    if (!connection.registerService("org.BoxItArm.Keyring")) {
-        cerr << "error: failed to register DBus Service 'org.BoxItArm.Keyring'!" << endl;
+    if (!connection.registerService("org.BoxItRiscV.Keyring")) {
+        cerr << "error: failed to register DBus Service 'org.BoxItRiscV.Keyring'!" << endl;
 
         if (!connection.lastError().message().isEmpty())
             cerr << QString("error message: %1").arg(connection.lastError().message()).toUtf8().data() << endl;

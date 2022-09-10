@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007-2020 Manjaro Linux
+ *  Copyright (C) 2007-2022 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -23,19 +23,19 @@
 
 
 #define BOXIT_VERSION 8
-#define BOXIT_PORT 59874
+#define BOXIT_PORT 59876
 #define BOXIT_SPLIT_CHAR "|"
 #define BOXIT_SOCKET_MAX_SIZE 50000
-#define BOXIT_SERVER_CONFIG "/etc/boxit-arm/boxit.conf"
-#define BOXIT_USER_DBFILE "/etc/boxit-arm/users.db"
-#define BOXIT_TMP "/var/tmp/boxit-arm"
-#define BOXIT_SESSION_TMP "/var/tmp/boxit-arm/sessions"
-#define BOXIT_STATUS_TMP "/var/tmp/boxit-arm/status"
-#define BOXIT_DB_CONFIG ".config-arm"
-#define BOXIT_DB_SYNC_EXCLUDE ".sync_exclude-arm"
-#define BOXIT_ARCHITECTURES "aarch64"
-#define BOXIT_OVERLAY_POOL "pool/overlay-arm"
-#define BOXIT_SYNC_POOL "pool/sync-arm"
+#define BOXIT_SERVER_CONFIG "/etc/boxit-riscv/boxit.conf"
+#define BOXIT_USER_DBFILE "/etc/boxit-riscv/users.db"
+#define BOXIT_TMP "/var/tmp/boxit-riscv"
+#define BOXIT_SESSION_TMP "/var/tmp/boxit-riscv/sessions"
+#define BOXIT_STATUS_TMP "/var/tmp/boxit-riscv/status"
+#define BOXIT_DB_CONFIG ".config-riscv"
+#define BOXIT_DB_SYNC_EXCLUDE ".sync_exclude-riscv"
+#define BOXIT_ARCHITECTURES "riscv64"
+#define BOXIT_OVERLAY_POOL "pool/overlay-riscv"
+#define BOXIT_SYNC_POOL "pool/sync-riscv"
 #define BOXIT_PACKAGE_FILTERS "*.pkg.tar.xz *.pkg.tar.zst"
 #define BOXIT_SIGNATURE_ENDING ".sig"
 #define BOXIT_DB_ENDING ".db.tar.gz"

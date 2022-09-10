@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007 Manjaro Linux
+ *  Copyright (C) 2007 - 2022 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@
 
 
 DBusClient::DBusClient() :
-    QDBusInterface("org.BoxItArm.Keyring", "/", "org.BoxItArm.Keyring", QDBusConnection::sessionBus())
+    QDBusInterface("org.BoxItRiscV.Keyring", "/", "org.BoxItRiscV.Keyring", QDBusConnection::sessionBus())
 {
 }
 

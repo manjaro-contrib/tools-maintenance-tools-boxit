@@ -8,7 +8,7 @@ QT       += core network
 
 QT       -= gui
 
-TARGET = boxit-arm-server
+TARGET = boxit-riscv-server
 CONFIG   += console
 CONFIG   -= app_bundle
 
@@ -58,8 +58,8 @@ target.path = /usr/bin
 systemd.path = /etc/systemd/system/
 systemd.files = ../scripts/etc/systemd/system/*
 
-configs.path = /etc/boxit-arm
-configs.files = ../scripts/etc/boxit-arm/*
+configs.path = /etc/boxit-riscv
+configs.files = ../scripts/etc/boxit-riscv/*
 
 binscripts.path = /usr/bin
 binscripts.files = ../scripts/usr/bin/*

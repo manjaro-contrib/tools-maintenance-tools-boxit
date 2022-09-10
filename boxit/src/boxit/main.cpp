@@ -2,7 +2,7 @@
  *  BoxIt - Manjaro Linux Repository Management Software
  *  Roland Singer <roland@manjaro.org>
  *
- *  Copyright (C) 2007-2020 Manjaro Linux
+ *  Copyright (C) 2007-2022 Manjaro Linux
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -459,7 +459,7 @@ bool startKeyringServiceIfRequired() {
         return true;
 
     // Start service
-    if (!QProcess::startDetached("boxit-arm-keyring"))
+    if (!QProcess::startDetached("boxit-riscv-keyring"))
         return false;
 
     // Wait for service to start
