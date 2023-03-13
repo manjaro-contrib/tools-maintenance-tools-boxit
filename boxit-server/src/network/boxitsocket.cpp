@@ -169,7 +169,7 @@ void BoxitSocket::sslErrors(const QList<QSslError> &errors) {
 void BoxitSocket::timeOutDestroy() {
     timeoutCount += 5;
 
-    // Disconnect after 3 minutes...
-    if (timeoutCount >= 180)
+    // Disconnect after 20 minutes...
+    if (timeoutCount >= 1200)
         disconnectFromHost();
 }
