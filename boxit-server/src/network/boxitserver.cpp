@@ -33,7 +33,7 @@ bool BoxitServer::start() {
         return false;
     }
 
-    return listen(QHostAddress::Any, (quint16)BOXIT_PORT);
+    return listen(QHostAddress::AnyIPv4, (quint16) BOXIT_PORT);
 }
 
 
