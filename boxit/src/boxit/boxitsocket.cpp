@@ -173,7 +173,7 @@ void BoxitSocket::sendData(quint16 msgID, QByteArray data) {
 
 
 void BoxitSocket::hostDisconnected() {
-    cerr << "Connection lost - Maybe you have reached the timeout of 3 minutes?!" << endl;
+    cerr << "Connection lost - Maybe you have reached the timeout of 20 minutes?!" << endl;
     exit(1);
 }
 
